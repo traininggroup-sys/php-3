@@ -2,7 +2,9 @@
 <html lang="ar">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>اختبار إلكتروني</title>
 
     <style>
@@ -26,6 +28,7 @@
         border-radius: 15px;
         box-shadow: 0 5px 25px rgba(0, 123, 255, 0.2);
         text-align: center;
+        transition: all 0.3s ease-in-out;
       }
 
       label {
@@ -80,17 +83,6 @@
       .wrong-answer {
         color: red;
       }
-      #login-container {
-        max-width: 400px;
-        margin: 100px auto;
-        padding: 30px;
-        background-color: #ffffff;
-        border: 2px solid #007bff;
-        border-radius: 15px;
-        box-shadow: 0 5px 25px rgba(0, 123, 255, 0.2);
-        text-align: center;
-        transition: all 0.3s ease-in-out;
-      }
       #login-container label {
         display: block;
         font-size: 18px;
@@ -110,6 +102,15 @@
       #dkhol {
         width: 100%;
       }
+
+      /* 💡 التعديل الذي يضبط اتجاه الكلمات الإنجليزية التقنية */
+      .ltr-text {
+        direction: ltr;
+        unicode-bidi: embed;
+        display: inline-block;
+        text-align: left;
+        font-family: monospace, sans-serif;
+      }
     </style>
   </head>
 
@@ -126,10 +127,12 @@
 
     <div id="quiz" class="hidden">
       <div id="timer"></div>
+
       <div id="question-info"></div>
 
       <form id="quizForm">
         <div id="question-container"></div>
+
         <button id="next-button" type="button" onclick="nextQuestion(event)">
           التالي
         </button>
@@ -146,11 +149,11 @@
             nextBtn.click();
           }
         }
-      });
+      }); // 📝 تم تطبيق التعديلات على مصفوفة الأسئلة لإضافة وسم <span> class="ltr-text" على الكلمات الإنجليزية
 
       const questions = [
         {
-          question: "وظيفة الدالة strlen() هي:",
+          question: 'وظيفة الدالة <span class="ltr-text">strlen()</span> هي:',
           options: [
             "تحويل النص لحروف كبيرة",
             "حساب عدد أحرف النص",
@@ -159,16 +162,19 @@
           ],
           answer: "حساب عدد أحرف النص",
           explanation:
-            "الدالة strlen() تُستخدم لحساب عدد الأحرف الموجودة داخل النص.",
+            'الدالة <span class="ltr-text">strlen()</span> تُستخدم لحساب عدد الأحرف الموجودة داخل النص.',
         },
         {
-          question: 'ما ناتج الكود التالي؟ echo strlen("PHP");',
+          question:
+            'ما ناتج الكود التالي؟ <span class="ltr-text">echo strlen("PHP");</span>',
           options: ["2", "3", "4", "خطأ"],
           answer: "3",
-          explanation: "كلمة PHP تتكون من 3 أحرف، لذلك ترجع الدالة القيمة 3.",
+          explanation:
+            'كلمة <span class="ltr-text">PHP</span> تتكون من 3 أحرف، لذلك ترجع الدالة القيمة 3.',
         },
         {
-          question: "وظيفة الدالة strtoupper() هي:",
+          question:
+            'وظيفة الدالة <span class="ltr-text">strtoupper()</span> هي:',
           options: [
             "تحويل النص لحروف صغيرة",
             "تحويل النص لحروف كبيرة",
@@ -177,16 +183,19 @@
           ],
           answer: "تحويل النص لحروف كبيرة",
           explanation:
-            "الدالة strtoupper() تقوم بتحويل جميع أحرف النص إلى حروف كبيرة.",
+            'الدالة <span class="ltr-text">strtoupper()</span> تقوم بتحويل جميع أحرف النص إلى حروف كبيرة.',
         },
         {
-          question: 'ما ناتج الكود التالي؟ echo strtoupper("php");',
+          question:
+            'ما ناتج الكود التالي؟ <span class="ltr-text">echo strtoupper("php");</span>',
           options: ["php", "Php", "PHP", "pHp"],
           answer: "PHP",
-          explanation: "الدالة strtoupper() تحول النص بالكامل إلى أحرف كبيرة.",
+          explanation:
+            'الدالة <span class="ltr-text">strtoupper()</span> تحول النص بالكامل إلى أحرف كبيرة.',
         },
         {
-          question: "وظيفة الدالة strtolower() هي:",
+          question:
+            'وظيفة الدالة <span class="ltr-text">strtolower()</span> هي:',
           options: [
             "تحويل النص لحروف كبيرة",
             "تحويل النص لحروف صغيرة",
@@ -195,16 +204,18 @@
           ],
           answer: "تحويل النص لحروف صغيرة",
           explanation:
-            "الدالة strtolower() تُستخدم لتحويل النص إلى أحرف صغيرة.",
+            'الدالة <span class="ltr-text">strtolower()</span> تُستخدم لتحويل النص إلى أحرف صغيرة.',
         },
         {
           question: "أي جملة شرطية تُستخدم لاتخاذ قرار؟",
           options: ["loop", "if", "for", "include"],
           answer: "if",
-          explanation: "جملة if تُستخدم لتنفيذ كود معين عند تحقق شرط محدد.",
+          explanation:
+            'جملة <span class="ltr-text">if</span> تُستخدم لتنفيذ كود معين عند تحقق شرط محدد.',
         },
         {
-          question: "وظيفة الـ Loop في PHP هي:",
+          question:
+            'وظيفة الـ <span class="ltr-text">Loop</span> في <span class="ltr-text">PHP</span> هي:',
           options: [
             "تنفيذ الكود مرة واحدة",
             "تنفيذ الكود أكثر من مرة",
@@ -212,11 +223,12 @@
             "طباعة نص",
           ],
           answer: "تنفيذ الكود أكثر من مرة",
-          explanation: "الـ Loop تُستخدم لتكرار تنفيذ الأوامر عدة مرات.",
+          explanation:
+            'الـ <span class="ltr-text">Loop</span> تُستخدم لتكرار تنفيذ الأوامر عدة مرات.',
         },
 
         {
-          question: "وظيفة الأمر include هي:",
+          question: 'وظيفة الأمر <span class="ltr-text">include</span> هي:',
           options: [
             "تنفيذ شرط",
             "طباعة نص",
@@ -225,10 +237,10 @@
           ],
           answer: "إدراج ملف داخل ملف آخر",
           explanation:
-            "الأمر include يُستخدم لإدخال محتوى ملف داخل ملف PHP آخر.",
+            'الأمر <span class="ltr-text">include</span> يُستخدم لإدخال محتوى ملف داخل ملف <span class="ltr-text">PHP</span> آخر.',
         },
         {
-          question: "وظيفة print هي:",
+          question: 'وظيفة <span class="ltr-text">print</span> هي:',
           options: [
             "إدخال بيانات",
             "طباعة مخرجات",
@@ -236,26 +248,33 @@
             "إنهاء البرنامج",
           ],
           answer: "طباعة مخرجات",
-          explanation: "print تُستخدم لعرض النصوص أو النتائج على المتصفح.",
+          explanation:
+            '<span class="ltr-text">print</span> تُستخدم لعرض النصوص أو النتائج على المتصفح.',
         },
 
         {
-          question: "strlen() تحسب عدد الكلمات في النص.",
+          question:
+            '<span class="ltr-text">strlen()</span> تحسب عدد الكلمات في النص.',
           options: ["صح", "خطأ"],
           answer: "خطأ",
-          explanation: "strlen() تحسب عدد الأحرف وليس عدد الكلمات.",
+          explanation:
+            '<span class="ltr-text">strlen()</span> تحسب عدد الأحرف وليس عدد الكلمات.',
         },
         {
-          question: "include تُستخدم لربط ملف PHP بملف آخر.",
+          question:
+            '<span class="ltr-text">include</span> تُستخدم لربط ملف <span class="ltr-text">PHP</span> بملف آخر.',
           options: ["صح", "خطأ"],
           answer: "صح",
-          explanation: "include تسمح بإدراج ملف داخل ملف آخر في PHP.",
+          explanation:
+            '<span class="ltr-text">include</span> تسمح بإدراج ملف داخل ملف آخر في <span class="ltr-text">PHP</span>.',
         },
         {
-          question: "for loop يُستخدم عندما نعرف عدد مرات التكرار.",
+          question:
+            '<span class="ltr-text">for loop</span> يُستخدم عندما نعرف عدد مرات التكرار.',
           options: ["صح", "خطأ"],
           answer: "صح",
-          explanation: "حلقة for مناسبة عندما يكون عدد التكرار محددًا مسبقًا.",
+          explanation:
+            'حلقة <span class="ltr-text">for</span> مناسبة عندما يكون عدد التكرار محددًا مسبقًا.',
         },
         {
           question:
@@ -263,23 +282,24 @@
           options: ["SELECT", "UPDATE", "INSERT", "DELETE"],
           answer: "INSERT",
           explanation:
-            "الأمر INSERT يُستخدم لإضافة سجل جديد داخل جدول في قاعدة البيانات.",
+            'الأمر <span class="ltr-text">INSERT</span> يُستخدم لإضافة سجل جديد داخل جدول في قاعدة البيانات.',
         },
         {
           question:
-            "عند ظهور رسالة الخطأ التالية في PHP:\nAccess denied for user 'Nagla'@'localhost' (using password: YES)\nفهذا يعني أن:",
+            'عند ظهور رسالة الخطأ التالية في <span class="ltr-text">PHP</span>: Access denied for user <span class="ltr-text">Nagla</span>@<span class="ltr-text">localhost</span> (using password: <span class="ltr-text">YES</span>) فهذا يعني أن:',
           options: [
-            "خطأ في كود HTML",
+            'خطأ في كود <span class="ltr-text">HTML</span>',
             "اسم المستخدم أو كلمة المرور غير صحيحة",
             "الجدول غير موجود",
-            "أمر SQL مكتوب خطأ",
+            'أمر <span class="ltr-text">SQL</span> مكتوب خطأ',
           ],
           answer: "اسم المستخدم أو كلمة المرور غير صحيحة",
           explanation:
             "رسالة الخطأ تعني أن بيانات الدخول (اسم المستخدم أو كلمة المرور) غير صحيحة للاتصال بقاعدة البيانات.",
         },
         {
-          question: "في PHP، لكتابة نصوص يمكننا استخدام:",
+          question:
+            'في <span class="ltr-text">PHP</span>، لكتابة نصوص يمكننا استخدام:',
           options: [
             "علامات اقتباس مفردة ' '",
             'علامات اقتباس مزدوجة " "',
@@ -288,22 +308,22 @@
           ],
           answer: "كلاهما",
           explanation:
-            "في PHP يمكن كتابة النصوص باستخدام علامات الاقتباس المفردة ' ' أو المزدوجة \" \".",
+            'في <span class="ltr-text">PHP</span> يمكن كتابة النصوص باستخدام علامات الاقتباس المفردة <span class="ltr-text">\' \'</span> أو المزدوجة <span class="ltr-text">" "</span>.',
         },
         {
-          question: "وظيفة الدالة var_dump() هي:",
+          question: 'وظيفة الدالة <span class="ltr-text">var_dump()</span> هي:',
           options: [
             "طباعة النصوص فقط",
             "عرض نوع وقيمة المتغير",
-            "تنفيذ استعلام SQL",
+            'تنفيذ استعلام <span class="ltr-text">SQL</span>',
             "حذف متغير",
           ],
           answer: "عرض نوع وقيمة المتغير",
           explanation:
-            "الدالة var_dump() تعرض قيمة المتغير ونوعه بشكل مفصل لمساعدة المطور في الفهم والتصحيح.",
+            'الدالة <span class="ltr-text">var_dump()</span> تعرض قيمة المتغير ونوعه بشكل مفصل لمساعدة المطور في الفهم والتصحيح.',
         },
         {
-          question: "وظيفة new mysqli() هي:",
+          question: 'وظيفة <span class="ltr-text">new mysqli()</span> هي:',
           options: [
             "إنشاء حلقة",
             "الاتصال بقاعدة البيانات",
@@ -312,10 +332,10 @@
           ],
           answer: "الاتصال بقاعدة البيانات",
           explanation:
-            "new mysqli() تُستخدم لإنشاء اتصال جديد بقاعدة بيانات MySQL باستخدام كلاس mysqli.",
+            '<span class="ltr-text">new mysqli()</span> تُستخدم لإنشاء اتصال جديد بقاعدة بيانات <span class="ltr-text">MySQL</span> باستخدام كلاس <span class="ltr-text">mysqli</span>.',
         },
         {
-          question: "وظيفة isset() هي:",
+          question: 'وظيفة <span class="ltr-text">isset()</span> هي:',
           options: [
             "التحقق من وجود متغير",
             "حذف المتغير",
@@ -324,10 +344,10 @@
           ],
           answer: "التحقق من وجود متغير",
           explanation:
-            "isset() تتحقق مما إذا كان المتغير موجودًا ومهيأ بقيمة غير NULL.",
+            '<span class="ltr-text">isset()</span> تتحقق مما إذا كان المتغير موجودًا ومهيأ بقيمة غير <span class="ltr-text">NULL</span>.',
         },
         {
-          question: "وظيفة empty() هي:",
+          question: 'وظيفة <span class="ltr-text">empty()</span> هي:',
           options: [
             "التحقق من أن المتغير يحتوي على قيمة",
             "حذف متغير",
@@ -336,10 +356,10 @@
           ],
           answer: "التحقق من أن المتغير يحتوي على قيمة",
           explanation:
-            "empty() تُرجع TRUE إذا كان المتغير فارغًا أو غير موجود.",
+            '<span class="ltr-text">empty()</span> تُرجع <span class="ltr-text">TRUE</span> إذا كان المتغير فارغًا أو غير موجود.',
         },
         {
-          question: "وظيفة substr() هي:",
+          question: 'وظيفة <span class="ltr-text">substr()</span> هي:',
           options: [
             "حذف النصوص",
             "استخراج جزء من النص",
@@ -347,10 +367,11 @@
             "دمج النصوص",
           ],
           answer: "استخراج جزء من النص",
-          explanation: "الدالة substr() تُستخدم للحصول على جزء محدد من النص.",
+          explanation:
+            'الدالة <span class="ltr-text">substr()</span> تُستخدم للحصول على جزء محدد من النص.',
         },
         {
-          question: "وظيفة explode() هي:",
+          question: 'وظيفة <span class="ltr-text">explode()</span> هي:',
           options: [
             "دمج نصوص",
             "تقسيم نص إلى مصفوفة",
@@ -359,23 +380,24 @@
           ],
           answer: "تقسيم نص إلى مصفوفة",
           explanation:
-            "الدالة explode() تُقسم النص إلى مصفوفة باستخدام فاصل محدد.",
+            'الدالة <span class="ltr-text">explode()</span> تُقسم النص إلى مصفوفة باستخدام فاصل محدد.',
         },
         {
           question: "لعرض التاريخ والوقت نستخدم أي دالة؟",
           options: ["time()", "date()", "now()", "clock()"],
           answer: "date()",
-          explanation: "الدالة date() تعرض التاريخ والوقت بصيغة يمكن تحديدها.",
+          explanation:
+            'الدالة <span class="ltr-text">date()</span> تعرض التاريخ والوقت بصيغة يمكن تحديدها.',
         },
         {
-          question: "من أنواع المتغيرات في PHP:",
+          question: 'من أنواع المتغيرات في <span class="ltr-text">PHP</span>:',
           options: ["String", "Integer", "Array", "كل ما سبق"],
           answer: "كل ما سبق",
           explanation:
-            "PHP تدعم أنواع متعددة من المتغيرات مثل النصوص (String)، الأعداد الصحيحة (Integer)، والمصفوفات (Array).",
+            'PHP تدعم أنواع متعددة من المتغيرات مثل النصوص (<span class="ltr-text">String</span>)، الأعداد الصحيحة (<span class="ltr-text">Integer</span>)، والمصفوفات (<span class="ltr-text">Array</span>).',
         },
         {
-          question: "وظيفة الدالة trim() هي:",
+          question: 'وظيفة الدالة <span class="ltr-text">trim()</span> هي:',
           options: [
             "حذف الفراغات من بداية النص",
             "حذف الفراغات من نهاية النص",
@@ -384,7 +406,7 @@
           ],
           answer: "حذف الفراغات من بداية ونهاية النص",
           explanation:
-            "الدالة trim() تقوم بحذف الفراغات من بداية ونهاية النص فقط، مع الاحتفاظ بالمسافات الداخلية.",
+            'الدالة <span class="ltr-text">trim()</span> تقوم بحذف الفراغات من بداية ونهاية النص فقط، مع الاحتفاظ بالمسافات الداخلية.',
         },
       ];
 
@@ -392,12 +414,12 @@
       let score = 0;
       let timeLeft;
       let timer;
-      let userAnswers = [];
+      let userAnswers = []; /* 🔑 الحل الأساسي لتنظيف البيانات من الأمان */
 
-      /* 🔑 الحل الأساسي */
       function escapeHTML(text) {
-        if (!text) return ""; // لو text undefined أو null نرجع نص فارغ
+        if (!text) return "";
         return text
+          .toString() // تأكد أنها نص
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;");
@@ -423,8 +445,8 @@
         const container = document.getElementById("question-container");
         container.innerHTML = "";
 
-        const h2 = document.createElement("h2");
-        h2.textContent = q.question;
+        const h2 = document.createElement("h2"); // 📝 تعديل: استخدام innerHTML لعرض وسوم <span> التي تضبط الاتجاه
+        h2.innerHTML = q.question;
         container.appendChild(h2);
 
         q.options.forEach((opt) => {
@@ -435,9 +457,10 @@
           input.name = "option";
           input.value = opt;
 
-          label.appendChild(input);
-          label.appendChild(document.createTextNode(" " + opt));
-
+          label.appendChild(input); // 📝 تعديل: استخدام insertAdjacentHTML بدلاً من createTextNode لدعم وسوم HTML في الخيارات
+          const span = document.createElement("span");
+          span.innerHTML = " " + opt;
+          label.appendChild(span);
           container.appendChild(label);
         });
 
@@ -486,37 +509,36 @@
           const isCorrect = ua === q.answer;
 
           review += `
-            <li>
-              <strong>${escapeHTML(q.question)}</strong><br>
-              إجابتك:
-              <span class="${isCorrect ? "correct-answer" : "wrong-answer"}">
-                ${escapeHTML(ua)}
-              </span><br>
-              الإجابة الصحيحة:
-              <span class="correct-answer">
-                ${escapeHTML(q.answer)}
-              </span><br>
-              التفسير: ${escapeHTML(q.explanation)}
-            </li>
-          `;
+      <li>
+       <strong>${q.question}</strong><br>
+       إجابتك:
+       <span class="${isCorrect ? "correct-answer" : "wrong-answer"}">
+        ${escapeHTML(ua)}        </span><br>
+       الإجابة الصحيحة:
+       <span class="correct-answer">
+        ${q.answer}
+       </span><br>
+       التفسير: ${q.explanation}
+      </li>
+     `;
         });
 
         review += "</ul>";
 
         result.innerHTML = `
-  <h2>نتيجة الاختبار</h2>
+ <h2>نتيجة الاختبار</h2>
 
-  <p>
-    الدرجة: ${score} من ${questions.length}
-    <br>
-    النسبة: ${percent}%
-  </p>
+ <p>
+  الدرجة: ${score} من ${questions.length}
+  <br>
+  النسبة: ${percent}%
+ </p>
 
-  <p><strong>${feedback}</strong></p>
+ <p><strong>${feedback}</strong></p>
 
-  ${review}
+ ${review}
 
-  <button onclick="location.reload()">إعادة المحاولة</button>
+ <button onclick="location.reload()">إعادة المحاولة</button>
 `;
       }
 
